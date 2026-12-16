@@ -15,6 +15,10 @@ RUN apt-get update \
     --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
+# Use the Chromium installed above instead of downloading another copy with Puppeteer
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium \
+    PUPPETEER_SKIP_DOWNLOAD=true
+
 # Set the working directory
 WORKDIR /usr/src/app
 

@@ -46,11 +46,8 @@ app.post('/generate-pdf', async (req, res) => {
                     printBackground: true,
                 },
 
-                // --- CRUCIAL RENDER DEPLOYMENT OPTIONS ---
-                // Tell Puppeteer where to find the Chromium binary installed by the Dockerfile.
-                executablePath: '/usr/bin/chromium',
-                
-                // Add required arguments for running in a sandboxed, containerized environment.
+                // The Docker image points Puppeteer at its own Chromium with PUPPETEER_EXECUTABLE_PATH.
+                // Arguments for running in a sandboxed, containerized environment:
                 launch_options: {
                     args: [
                         '--no-sandbox',
