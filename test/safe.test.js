@@ -29,6 +29,9 @@ test('drops local paths, javascript: links and event handlers', () => {
     assert.strictEqual(sanitizeHtml('<img src="file:///etc/passwd">'), '<img>');
     assert.strictEqual(sanitizeHtml('<a href="javascript:alert(1)">x</a>'), '<a>x</a>');
     assert.strictEqual(sanitizeHtml('<img src="https://e.com/a.png" onerror="alert(1)">'), '<img src="https://e.com/a.png">');
+    assert.strictEqual(sanitizeHtml('<svg/onload="alert(1)"></svg>'), '<svg></svg>');
+    assert.strictEqual(sanitizeHtml('<img src="https://e.com/a.png"/onerror="alert(1)">'), '<img src="https://e.com/a.png">');
+    assert.strictEqual(sanitizeHtml('<img/src="file:///etc/passwd">'), '<img>');
 });
 
 test('rendered HTML has no iframe, front matter is not config, basedir is empty', async () => {

@@ -16,10 +16,10 @@ function sanitizeHtml(html) {
     return html
         .replace(blockedBlock, '')
         .replace(blockedTag, '')
-        // event handlers such as onerror="..."
-        .replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+        // event handlers such as onerror="..."; browsers also accept a slash before an attribute, as in <svg/onload=...>
+        .replace(/[\s/]+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
         // links and sources may point to the web or be inline data, not to local paths or javascript:
-        .replace(/\s+(src|href|srcset|data|action|formaction)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, (attr, name, value) => {
+        .replace(/[\s/]+(src|href|srcset|data|action|formaction)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, (attr, name, value) => {
             const url = value.replace(/^["']|["']$/g, '').trim().toLowerCase();
             return /^(https?:|data:image\/|#|mailto:)/.test(url) ? attr : '';
         });
