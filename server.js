@@ -52,7 +52,9 @@ app.post('/generate-pdf', async (req, res) => {
                     args: [
                         '--no-sandbox',
                         '--disable-setuid-sandbox',
-                        '--disable-dev-shm-usage'
+                        '--disable-dev-shm-usage',
+                        // the PDF needs no scripts, so none can run even if one slips past the sanitizer
+                        '--blink-settings=scriptEnabled=false',
                     ],
                 },
             }
